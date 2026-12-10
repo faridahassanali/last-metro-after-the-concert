@@ -3,6 +3,16 @@ import baseline from "../../fixtures/baseline.json";
 import extraGate from "../../fixtures/extra-gate.json";
 import extraTrain from "../../fixtures/extra-train.json";
 
+import concertBaseline from "../../fixtures/concert-42/baseline.json";
+import concertGate from "../../fixtures/concert-42/extra-gate.json";
+import concertTrain from "../../fixtures/concert-42/extra-train.json";
+
+const concert = {
+  baseline: concertBaseline,
+  "extra-gate": concertGate,
+  "extra-train": concertTrain,
+};
+
 export const policies: Policy[] = ["baseline", "extra-gate", "extra-train"];
 export const names = {
   baseline: "Original service",
@@ -15,7 +25,8 @@ const fixtures = {
   "extra-train": extraTrain,
 };
 export const sample: Simulate = (seed, policy) => {
-  if (seed !== 0) throw new RangeError("The reference night uses seed 0.");
+  if (seed === 42) return structuredClone(concert[policy]) as Run;
+  if (seed !== 0) throw new RangeError("Available preview seeds are 0 and 42.");
   return structuredClone(fixtures[policy]) as Run;
 };
 export function counts(run: Run, t: number) {

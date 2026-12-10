@@ -7,10 +7,10 @@ const speedOptions = [1, 4, 12];
 export function App({ engine }: { engine?: Simulate }) {
   const simulate = engine ?? sample;
   const [policy, setPolicy] = useState<Policy>("baseline");
-  const [seed, setSeed] = useState(engine ? 42 : 0);
+  const [seed, setSeed] = useState(42);
   const [seedInput, setSeedInput] = useState(String(seed));
   const [time, setTime] = useState(0);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(12);
   const [mode, setMode] = useState<"ready" | "playing" | "paused">("ready");
   const [reduced, setReduced] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -170,29 +170,49 @@ export function App({ engine }: { engine?: Simulate }) {
               ))}
             </div>
             <div className="settings">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSeed(Number(seedInput));
-                  reset();
-                }}
-              >
+              {engine ? (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setSeed(Number(seedInput));
+                    reset();
+                  }}
+                >
+                  <label>
+                    Night seed{" "}
+                    <input
+                      aria-label="Night seed"
+                      type="number"
+                      required
+                      min="0"
+                      max="4294967295"
+                      step="1"
+                      disabled={!engine}
+                      value={seedInput}
+                      onChange={(e) => setSeedInput(e.target.value)}
+                    />
+                  </label>
+                  {engine && <button>Apply</button>}
+                </form>
+              ) : (
                 <label>
-                  Night seed{" "}
-                  <input
-                    aria-label="Night seed"
-                    type="number"
-                    required
-                    min="0"
-                    max="4294967295"
-                    step="1"
-                    disabled={!engine}
-                    value={seedInput}
-                    onChange={(e) => setSeedInput(e.target.value)}
-                  />
+                  Night{" "}
+                  <select
+                    aria-label="Preview night"
+                    value={seed}
+                    onChange={(e) => {
+                      const next = Number(e.target.value);
+                      setSeed(next);
+                      setSeedInput(String(next));
+                      setSpeed(next === 0 ? 1 : 12);
+                      reset();
+                    }}
+                  >
+                    <option value={42}>Concert crowd (180)</option>
+                    <option value={0}>Reference example (3)</option>
+                  </select>
                 </label>
-                {engine && <button>Apply</button>}
-              </form>
+              )}
               <label>
                 <input
                   type="checkbox"
@@ -277,7 +297,7 @@ export function App({ engine }: { engine?: Simulate }) {
               </>
             ) : (
               <p>
-                The reference night compares three policies for the same three
+                All three scenarios replay the same {run.passengers.length}{" "}
                 passengers.
               </p>
             )}

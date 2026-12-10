@@ -345,7 +345,21 @@ export function Station({
       let q = 0,
         platform = 0;
       for (const p of run.passengers) {
-        if (ready || p.arrival > time) continue;
+        // Walk from the concert exit before joining the timed gate queue.
+        if (p.arrival > time) {
+          const lead = p.arrival - time;
+          if (lead <= 12) {
+            const progress = reduced ? 0 : 1 - lead / 12;
+            fan(
+              c,
+              150 + progress * 215,
+              236 + (p.id % 5) * 3,
+              p.id,
+              ready || reduced ? 0 : Math.sin(time * 7 + p.id),
+            );
+          }
+          continue;
+        }
         let x,
           y = 249;
         if (p.boarded !== null && time >= p.boarded) {
@@ -354,8 +368,8 @@ export function Station({
           x = 718;
           y = 240 - 21 * step;
         } else if (p.platform !== null && time >= p.platform) {
-          x = 716 + (platform % 25) * 10;
-          y = 240 + Math.floor(platform++ / 25) * 3;
+          x = 716 + (platform % 32) * 11 + (Math.floor(platform / 32) % 2) * 4;
+          y = 240 + Math.floor(platform++ / 32) * 4;
         } else if (p.start === null || time < p.start) {
           x = 397 - (q % 40) * 8;
           y = 243 + Math.floor(q++ / 40) * 4;

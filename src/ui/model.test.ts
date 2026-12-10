@@ -29,3 +29,23 @@ describe("reference night playback", () => {
     });
   });
 });
+
+it("replays the same 180 concertgoers and conserves passengers at closing", () => {
+  const arrivals = (policy: (typeof policies)[number]) =>
+    sample(42, policy).passengers.map(({ id, arrival, service }) => [
+      id,
+      arrival,
+      service,
+    ]);
+  for (const policy of policies) {
+    const r = sample(42, policy);
+    expect(r.passengers).toHaveLength(180);
+    expect(arrivals(policy)).toEqual(arrivals("baseline"));
+    expect(counts(r, r.end).boarded).toBe(policy === "extra-train" ? 48 : 36);
+    expect(r.metrics.boarded + r.metrics.missed).toBe(180);
+    for (const train of r.trains)
+      expect(
+        r.passengers.filter((p) => p.train === train.id).length,
+      ).toBeLessThanOrEqual(train.capacity);
+  }
+});
