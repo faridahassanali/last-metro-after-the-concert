@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Run } from "../contract";
 
 type Ink = CanvasRenderingContext2D;
@@ -208,7 +208,13 @@ function scenery(c: Ink) {
   box(c, 898, 146, 165, 33, "#203739");
   sign(c, 910, 168, "PLATFORM  /  رصيف", 12, "#eff2d9");
 }
-function train(c: Ink, x: number, doors: number) {
+function train(
+  c: Ink,
+  x: number,
+  doors: number,
+  free: number,
+  loads: number[],
+) {
   c.save();
   c.translate(x, 0);
   for (let car = 0; car < 3; car++) {
@@ -227,11 +233,29 @@ function train(c: Ink, x: number, doors: number) {
     );
     box(c, a + 1, 229, 145, 8, "#247e79");
     box(c, a + 3, 235, 141, 4, "#203b40");
-    for (let i = 0; i < 6; i++) {
-      const wx = a + 9 + i * 21;
-      box(c, wx, 197, 16, 15, "#223c44");
-      box(c, wx + 2, 199, 12, 10, "#739a94");
-      line(c, wx + 2, 208, wx + 10, 199, "#a2c1b3");
+    // Each illustrated car holds 24 riders. Model capacity is the free places on arrival.
+    const freeInCar = Math.floor(free / 3) + Number(car < free % 3);
+    const existing = Math.max(0, 24 - freeInCar);
+    const windows = [8, 35, 89, 116];
+    for (const wx of windows) {
+      box(c, a + wx, 193, 25, 24, "#213c42");
+      box(c, a + wx + 1, 195, 23, 20, "#e0bd85");
+    }
+    for (let n = 0; n < Math.min(24, existing + loads[car]); n++) {
+      const slot = Math.floor(n / 4),
+        row = Math.floor(slot / 3);
+      const px = a + windows[n % 4] + 2 + (slot % 3) * 7 + row,
+        py = 197 + row * 6;
+      box(c, px, py, 5, 5, ["#92705e", "#af8b71", "#c89d7d"][n % 3]);
+      box(c, px, py - 1, 5, 2, "#423d39");
+      box(
+        c,
+        px - 1,
+        py + 5,
+        7,
+        6,
+        n < existing ? ["#4e6370", "#71616a", "#596e63"][n % 3] : "#df794b",
+      );
     }
     box(c, a + 64, 193, 23, 42, "#284047");
     box(c, a + 64, 194, 11 * (1 - doors), 39, "#a1b5a8");
@@ -264,6 +288,16 @@ export function Station({
 }) {
   const ref = useRef<HTMLCanvasElement>(null),
     backdrop = useRef<HTMLCanvasElement | null>(null);
+  const doorsByPassenger = useMemo(() => {
+    const map = new Map<number, number>();
+    for (const tr of run.trains) {
+      const riders = run.passengers
+        .filter((p) => p.train === tr.id && p.boarded !== null)
+        .sort((a, b) => a.boarded! - b.boarded! || a.id - b.id);
+      riders.forEach((p, i) => map.set(p.id, i % 3));
+    }
+    return map;
+  }, [run]);
   const [width, setWidth] = useState(0);
   useEffect(() => {
     const canvas = ref.current!;
@@ -315,17 +349,24 @@ export function Station({
         "#f5ba67",
       );
       // Show a parked train in the ready-state illustration; playback uses the timetable.
-      if (ready) train(c, 642, 0);
+      if (ready) train(c, 642, 0, run.trains[0]?.capacity ?? 0, [0, 0, 0]);
       else
         for (const tr of run.trains) {
           if (time < tr.open - 5 || time >= tr.close + 3) continue;
           const arriving = clamp((tr.open - time) / 5),
             leaving = clamp((time - tr.close) / 3);
           if (reduced && (arriving || leaving)) continue;
+          const loads = [0, 0, 0];
+          for (const p of run.passengers) {
+            if (p.train === tr.id && p.boarded !== null && p.boarded <= time)
+              loads[doorsByPassenger.get(p.id)!]++;
+          }
           train(
             c,
             642 + 500 * arriving ** 2 - 1150 * leaving ** 2,
             time >= tr.open && time < tr.close ? 1 : 0,
+            tr.capacity,
+            loads,
           );
         }
       for (let g = 1; g <= run.gates; g++) {
@@ -342,8 +383,8 @@ export function Station({
         );
         box(c, x + 4, y - 12, 5, 3, active ? "#91f2c5" : "#f0b65c");
       }
-      let q = 0,
-        platform = 0;
+      let q = 0;
+      const waiting = [0, 0, 0];
       for (const p of run.passengers) {
         // Walk from the concert exit before joining the timed gate queue.
         if (p.arrival > time) {
@@ -360,30 +401,33 @@ export function Station({
           }
           continue;
         }
+        const door = doorsByPassenger.get(p.id) ?? p.id % 3;
+        const doorX = 718 + 150 * door;
         let x,
           y = 249;
         if (p.boarded !== null && time >= p.boarded) {
           if (reduced || time - p.boarded >= 0.6) continue;
           const step = clamp((time - p.boarded) / 0.6);
-          x = 718;
+          x = doorX;
           y = 240 - 21 * step;
         } else if (p.platform !== null && time >= p.platform) {
-          x = 716 + (platform % 32) * 11 + (Math.floor(platform / 32) % 2) * 4;
-          y = 240 + Math.floor(platform++ / 32) * 4;
+          const place = waiting[door]++;
+          x = doorX + ((place % 11) - 5) * 8 + (Math.floor(place / 11) % 2) * 3;
+          y = 240 + Math.floor(place / 11) * 4;
         } else if (p.start === null || time < p.start) {
           x = 397 - (q % 40) * 8;
           y = 243 + Math.floor(q++ / 40) * 4;
         } else {
           const gate = 400 + (p.gate ?? 1) * 23;
           const progress = clamp((time - p.start - p.service) / 5);
-          x = gate + (716 - gate) * progress;
+          x = gate + (doorX - gate) * progress;
           y = 240;
         }
         fan(c, x, y, p.id, reduced ? 0 : Math.sin(time * 7 + p.id));
       }
     };
     render();
-  }, [run, time, ready, reduced, width]);
+  }, [run, time, ready, reduced, width, doorsByPassenger]);
   return (
     <canvas
       ref={ref}

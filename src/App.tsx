@@ -187,12 +187,12 @@ export function App({ engine }: { engine?: Simulate }) {
                       min="0"
                       max="4294967295"
                       step="1"
-                      disabled={!engine}
+
                       value={seedInput}
                       onChange={(e) => setSeedInput(e.target.value)}
                     />
                   </label>
-                  {engine && <button>Apply</button>}
+                  <button>Apply</button>
                 </form>
               ) : (
                 <label>
