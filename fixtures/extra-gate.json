@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "policy": "extra-gate",
+  "seed": 0,
+  "end": 23,
+  "gates": 2,
+  "trains": [
+    {
+      "id": 1,
+      "open": 10,
+      "close": 13,
+      "capacity": 1
+    },
+    {
+      "id": 2,
+      "open": 20,
+      "close": 23,
+      "capacity": 1
+    }
+  ],
+  "passengers": [
+    {
+      "id": 1,
+      "arrival": 0,
+      "service": 2,
+      "start": 0,
+      "gate": 1,
+      "platform": 7,
+      "boarded": 10,
+      "train": 1
+    },
+    {
+      "id": 2,
+      "arrival": 1,
+      "service": 2,
+      "start": 1,
+      "gate": 2,
+      "platform": 8,
+      "boarded": 20,
+      "train": 2
+    },
+    {
+      "id": 3,
+      "arrival": 2,
+      "service": 2,
+      "start": 2,
+      "gate": 1,
+      "platform": 9,
+      "boarded": null,
+      "train": null
+    }
+  ],
+  "metrics": {
+    "boarded": 2,
+    "missed": 1,
+    "meanGateWait": 0.0,
+    "meanPlatformWait": 7.5,
+    "peakPlatform": 3
+  }
+}
