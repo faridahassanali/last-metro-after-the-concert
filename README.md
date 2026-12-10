@@ -30,7 +30,7 @@ The repository includes a three-passenger example you can inspect in under a min
 
 The browser experience is designed around a **TypeScript** simulation engine, a **PixiJS** station scene and **React** playback controls and results. The shared data format records passenger transitions and train schedules in simulated seconds so the same night can be replayed at different speeds.
 
-[Simulation data types](src/contract.ts) · [Implementation guide (PDF)](docs/Last_Metro_Implementation_Guide.pdf)
+[Simulation data types](src/contract.ts)
 
 ## License
 
