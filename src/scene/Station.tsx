@@ -1,3 +1,4 @@
+import { crowdPositions } from "./motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Run } from "../contract";
 
@@ -364,7 +365,12 @@ export function Station({
           train(
             c,
             642 + 500 * arriving ** 2 - 1150 * leaving ** 2,
-            time >= tr.open && time < tr.close ? 1 : 0,
+            reduced
+              ? Number(time >= tr.open && time < tr.close)
+              : Math.min(
+                  clamp((time - tr.open) / 0.3),
+                  clamp((tr.close - time) / 0.3),
+                ),
             tr.capacity,
             loads,
           );
@@ -383,47 +389,19 @@ export function Station({
         );
         box(c, x + 4, y - 12, 5, 3, active ? "#91f2c5" : "#f0b65c");
       }
-      let q = 0;
-      const waiting = [0, 0, 0];
-      for (const p of run.passengers) {
-        // Walk from the concert exit before joining the timed gate queue.
-        if (p.arrival > time) {
-          const lead = p.arrival - time;
-          if (lead <= 12) {
-            const progress = reduced ? 0 : 1 - lead / 12;
-            fan(
-              c,
-              150 + progress * 215,
-              236 + (p.id % 5) * 3,
-              p.id,
-              ready || reduced ? 0 : Math.sin(time * 7 + p.id),
-            );
-          }
-          continue;
-        }
-        const door = doorsByPassenger.get(p.id) ?? p.id % 3;
-        const doorX = 718 + 150 * door;
-        let x,
-          y = 249;
-        if (p.boarded !== null && time >= p.boarded) {
-          if (reduced || time - p.boarded >= 0.6) continue;
-          const step = clamp((time - p.boarded) / 0.6);
-          x = doorX;
-          y = 240 - 21 * step;
-        } else if (p.platform !== null && time >= p.platform) {
-          const place = waiting[door]++;
-          x = doorX + ((place % 11) - 5) * 8 + (Math.floor(place / 11) % 2) * 3;
-          y = 240 + Math.floor(place / 11) * 4;
-        } else if (p.start === null || time < p.start) {
-          x = 397 - (q % 40) * 8;
-          y = 243 + Math.floor(q++ / 40) * 4;
-        } else {
-          const gate = 400 + (p.gate ?? 1) * 23;
-          const progress = clamp((time - p.start - p.service) / 5);
-          x = gate + (doorX - gate) * progress;
-          y = 240;
-        }
-        fan(c, x, y, p.id, reduced ? 0 : Math.sin(time * 7 + p.id));
+      for (const person of crowdPositions(
+        run,
+        time,
+        doorsByPassenger,
+        reduced,
+      )) {
+        fan(
+          c,
+          person.x,
+          person.y,
+          person.id,
+          person.moving && !ready ? Math.sin(time * 7 + person.id) : 0,
+        );
       }
     };
     render();
