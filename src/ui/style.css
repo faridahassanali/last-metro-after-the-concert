@@ -369,8 +369,8 @@ select:focus-visible {
   }
   .station canvas {
     max-height: 37vh;
-    object-fit: cover;
-    object-position: center 70%;
+    object-fit: contain;
+    object-position: center;
   }
   .panel {
     padding: 14px 18px;

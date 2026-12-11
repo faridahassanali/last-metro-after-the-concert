@@ -1,3 +1,4 @@
+import { advancePlayback, departureSeconds } from "./scene/motion";
 import { useEffect, useMemo, useState } from "react";
 import type { Policy, Simulate } from "./contract";
 import { Station } from "./scene/Station";
@@ -20,7 +21,9 @@ export function App({ engine }: { engine?: Simulate }) {
     [simulate, seed],
   );
   const run = runs[policies.indexOf(policy)];
-  const done = time >= run.end;
+  const done = time >= run.end + departureSeconds;
+  const serviceTime = Math.min(time, run.end);
+  const departing = time >= run.end && !done;
   useEffect(() => {
     if (mode !== "playing" || done) return;
     let frame = 0,
@@ -28,7 +31,7 @@ export function App({ engine }: { engine?: Simulate }) {
     const tick = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      setTime((t) => Math.min(run.end, t + dt * speed));
+      setTime((t) => advancePlayback(t, dt, speed, run.end));
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -44,18 +47,20 @@ export function App({ engine }: { engine?: Simulate }) {
       setMode("playing");
     } else setMode(mode === "playing" ? "paused" : "playing");
   }
-  const live = counts(run, time);
+  const live = counts(run, serviceTime);
   const batch = useMemo(
     () => (done && engine ? experiment(engine) : null),
     [done, engine],
   );
-  const state = done
-    ? "Finished"
-    : mode === "playing"
-      ? "Live"
-      : mode === "paused"
-        ? "Paused"
-        : "Ready";
+  const state = departing
+    ? "Last train departing"
+    : done
+      ? "Finished"
+      : mode === "playing"
+        ? "Live"
+        : mode === "paused"
+          ? "Paused"
+          : "Ready";
   const fmt = (n: number | null) => (n === null ? "—" : n.toFixed(1) + " s");
   return (
     <>
@@ -129,7 +134,7 @@ export function App({ engine }: { engine?: Simulate }) {
               aria-label="Simulation time in seconds"
               type="range"
               min="0"
-              max={run.end}
+              max={run.end + departureSeconds}
               step=".1"
               value={time}
               onChange={(e) => {
@@ -137,7 +142,7 @@ export function App({ engine }: { engine?: Simulate }) {
                 setTime(Number(e.target.value));
               }}
             />
-            <output className="clock">{clock(time)}</output>
+            <output className="clock">{clock(serviceTime)}</output>
             <select
               aria-label="Playback speed"
               value={speed}
