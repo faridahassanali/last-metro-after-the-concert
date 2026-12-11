@@ -10,7 +10,7 @@ describe("deterministic station motion", () => {
   it("animates the final departure at real-time speed while preserving the service horizon", () => {
     expect(advancePlayback(599.9, 0.1, 12, 600)).toBe(600);
     expect(advancePlayback(600, 0.1, 12, 600)).toBe(600.1);
-    expect(advancePlayback(602.9, 0.5, 12, 600)).toBe(603);
+    expect(advancePlayback(603.9, 0.5, 12, 600)).toBe(604);
   });
   it("removes a boarding passenger at the recorded second", () => {
     const run = sample(0, "baseline");

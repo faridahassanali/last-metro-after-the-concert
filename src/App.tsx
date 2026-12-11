@@ -1,10 +1,16 @@
+import {
+  completeService,
+  regularInterval,
+  duration,
+  fastest,
+} from "./ui/clearance";
 import { advancePlayback, departureSeconds } from "./scene/motion";
 import { useEffect, useMemo, useState } from "react";
-import type { Policy, Simulate } from "./contract";
+import type { Policy, Run, Simulate } from "./contract";
 import { Station } from "./scene/Station";
-import { clock, counts, experiment, names, policies, sample } from "./ui/model";
+import { clock, counts, names, policies, sample } from "./ui/model";
 
-const speedOptions = [1, 4, 12];
+const speedOptions = [1, 4, 12, 60];
 export function App({ engine }: { engine?: Simulate }) {
   const simulate = engine ?? sample;
   const [policy, setPolicy] = useState<Policy>("baseline");
@@ -12,15 +18,18 @@ export function App({ engine }: { engine?: Simulate }) {
   const [seedInput, setSeedInput] = useState(String(seed));
   const [time, setTime] = useState(0);
   const [speed, setSpeed] = useState(12);
-  const [mode, setMode] = useState<"ready" | "playing" | "paused">("ready");
+  const [mode, setMode] = useState<"ready" | "playing" | "paused" | "finished">(
+    "ready",
+  );
   const [reduced, setReduced] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const runs = useMemo(
-    () => policies.map((p) => simulate(seed, p)),
-    [simulate, seed],
-  );
-  const run = runs[policies.indexOf(policy)];
+  const [completed, setCompleted] = useState<Partial<Record<Policy, Run>>>({});
+  const run = useMemo(() => {
+    const original = simulate(seed, "baseline");
+    const selected = policy === "baseline" ? original : simulate(seed, policy);
+    return completeService(selected, regularInterval(original));
+  }, [simulate, seed, policy]);
   const done = time >= run.end + departureSeconds;
   const serviceTime = Math.min(time, run.end);
   const departing = time >= run.end && !done;
@@ -42,16 +51,29 @@ export function App({ engine }: { engine?: Simulate }) {
     setTime(0);
   }
   function play() {
-    if (done) {
+    if (done || mode === "ready") {
+      setCompleted((previous) => {
+        const next = { ...previous };
+        delete next[policy];
+        return next;
+      });
       setTime(0);
       setMode("playing");
     } else setMode(mode === "playing" ? "paused" : "playing");
   }
   const live = counts(run, serviceTime);
-  const batch = useMemo(
-    () => (done && engine ? experiment(engine) : null),
-    [done, engine],
+  useEffect(() => {
+    if (done && mode === "playing") {
+      setCompleted((previous) => ({ ...previous, [policy]: run }));
+      setMode("finished");
+    }
+  }, [done, mode, policy, run]);
+  const results = policies.flatMap((p) =>
+    completed[p] ? [completed[p]!] : [],
   );
+  const allComplete = results.length === policies.length;
+  const winners = allComplete ? fastest(results) : [];
+  const currentResult = completed[policy];
   const state = departing
     ? "Last train departing"
     : done
@@ -80,7 +102,8 @@ export function App({ engine }: { engine?: Simulate }) {
               <br className="mobile" /> the concert<span>.</span>
             </h1>
             <p>
-              Replay the same crowd. See who catches the last train in Cairo.
+              Run each service until every concertgoer is aboard. Then compare
+              the time.
             </p>
           </div>
           <div className="ticket">
@@ -171,6 +194,7 @@ export function App({ engine }: { engine?: Simulate }) {
                 >
                   <span>{["◉", "⊞", "⇄"][i]}</span>
                   {names[p]}
+                  {completed[p] ? " ✓" : ""}
                 </button>
               ))}
             </div>
@@ -179,6 +203,7 @@ export function App({ engine }: { engine?: Simulate }) {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
+                    if (Number(seedInput) !== seed) setCompleted({});
                     setSeed(Number(seedInput));
                     reset();
                   }}
@@ -207,6 +232,7 @@ export function App({ engine }: { engine?: Simulate }) {
                     value={seed}
                     onChange={(e) => {
                       const next = Number(e.target.value);
+                      setCompleted({});
                       setSeed(next);
                       setSeedInput(String(next));
                       setSpeed(next === 0 ? 1 : 12);
@@ -247,65 +273,89 @@ export function App({ engine }: { engine?: Simulate }) {
             </div>
           </section>
         </div>
-        {done && (
-          <section className="panel results">
-            <h2>Night results</h2>
+        <p className="serviceRule">
+          Trains keep running until everyone boards. {results.length} of 3
+          services completed for this crowd.
+        </p>
+        {currentResult && (
+          <section
+            className="panel results"
+            aria-label="Selected service result"
+          >
+            <h2>{names[policy]} results</h2>
+            <p>
+              All {currentResult.metrics.boarded} passengers boarded in{" "}
+              <strong>{duration(currentResult.end)}</strong>.
+            </p>
             <div className="tableWrap">
               <table>
                 <thead>
                   <tr>
-                    {[
-                      "Service",
-                      "Boarded",
-                      "Change",
-                      "Missed",
-                      "Gate wait (n)",
-                      "Platform wait (n)",
-                      "Peak platform",
-                    ].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
+                    <th>Gate wait</th>
+                    <th>Platform wait</th>
+                    <th>Peak platform</th>
+                    <th>Trains used</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {runs.map((r) => (
-                    <tr key={r.policy}>
+                  <tr>
+                    <td>{fmt(currentResult.metrics.meanGateWait)}</td>
+                    <td>{fmt(currentResult.metrics.meanPlatformWait)}</td>
+                    <td>{currentResult.metrics.peakPlatform}</td>
+                    <td>{currentResult.trains.length}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+        {allComplete && (
+          <section
+            className="panel results comparison"
+            aria-label="Service comparison"
+          >
+            <h2>Which service cleared the crowd fastest?</h2>
+            <p className="winner" role="status">
+              {winners.length === 1
+                ? names[winners[0]] + " is fastest."
+                : "Tie: " +
+                  winners.map((p) => names[p]).join(" and ") +
+                  ". "}{" "}
+              Everyone boarded in{" "}
+              {duration(Math.min(...results.map((r) => r.end)))}.
+            </p>
+            <p>
+              Ranked by time from the concert ending until the final passenger
+              boards. Each service used the same crowd. Waiting times explain
+              the result.
+            </p>
+            <div className="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>Everyone aboard</th>
+                    <th>Boarded</th>
+                    <th>Gate wait</th>
+                    <th>Platform wait</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {results.map((r) => (
+                    <tr
+                      key={r.policy}
+                      className={winners.includes(r.policy) ? "best" : ""}
+                    >
                       <th>{names[r.policy]}</th>
+                      <td>{duration(r.end)}</td>
                       <td>{r.metrics.boarded}</td>
-                      <td>{r.metrics.boarded - runs[0].metrics.boarded}</td>
-                      <td>{r.metrics.missed}</td>
-                      <td>
-                        {fmt(r.metrics.meanGateWait)} (
-                        {r.passengers.filter((p) => p.start !== null).length})
-                      </td>
-                      <td>
-                        {fmt(r.metrics.meanPlatformWait)} ({r.metrics.boarded})
-                      </td>
-                      <td>{r.metrics.peakPlatform}</td>
+                      <td>{fmt(r.metrics.meanGateWait)}</td>
+                      <td>{fmt(r.metrics.meanPlatformWait)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            {batch ? (
-              <>
-                <h3>30 paired nights</h3>
-                <p>
-                  Mean change in passengers boarded · Extra gate{" "}
-                  {batch.gateGain.toFixed(1)} / Extra train{" "}
-                  {batch.trainGain.toFixed(1)}
-                </p>
-                <p>
-                  Extra gate wins {batch.gateWins} · Extra train wins{" "}
-                  {batch.trainWins} · Ties {batch.ties}
-                </p>
-              </>
-            ) : (
-              <p>
-                All three scenarios replay the same {run.passengers.length}{" "}
-                passengers.
-              </p>
-            )}
           </section>
         )}
       </main>

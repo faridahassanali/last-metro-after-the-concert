@@ -1,13 +1,13 @@
 import type { Passenger, Run } from "../contract";
 
-export const departureSeconds = 3;
+export const departureSeconds = 4;
 export function advancePlayback(
   time: number,
   delta: number,
   speed: number,
   end: number,
 ) {
-  // The departure tail runs in real seconds so every playback speed shows the last train leaving.
+  // Leave one second for the final door closure, then three seconds for departure.
   return time < end
     ? Math.min(end, time + delta * speed)
     : Math.min(end + departureSeconds, time + delta);
