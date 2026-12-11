@@ -382,3 +382,21 @@ select:focus-visible {
     margin-top: 12px;
   }
 }
+
+.serviceRule {
+  margin: 16px 0;
+  color: #50635e;
+  font-size: 14px;
+}
+.comparison {
+  margin-top: 16px;
+}
+.winner {
+  font-weight: 650;
+  background: #e1eee3;
+  padding: 12px;
+  border-radius: 6px;
+}
+.best {
+  background: #edf5eb;
+}
