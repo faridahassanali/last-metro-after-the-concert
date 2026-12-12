@@ -4,6 +4,10 @@ The encore is over. Fans head for a Cairo metro station, and the platform starts
 
 Last Metro After the Concert is an animated simulation of a fictional station on concert night. Follow 180 passengers from the ticket gates to the train doors, run each service, and compare how long it takes everyone to board.
 
+## Try the simulation
+
+[Open the live metro simulation](https://faridahassanali.github.io/last-metro-after-the-concert/)
+
 ## Same crowd, three services
 
 Original service uses the regular gates and timetable. Extra gate opens one more ticket gate. Extra train adds a departure between the scheduled services. Trains continue until the whole crowd has boarded.

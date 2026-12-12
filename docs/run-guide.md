@@ -1,5 +1,11 @@
 # Run and present Last Metro
 
+## Live demo
+
+Open https://faridahassanali.github.io/last-metro-after-the-concert/.
+
+The three seed-42 services, deferred comparison and page reload were verified on the published application on 12 December 2026. Use docs/live-demo-script.md for the spoken explanation while operating the site.
+
 ## Install and run
 
 Use Node.js 24 LTS. The reviewed development environment uses Node.js 24.10.0 and npm 11.6.1. Open a terminal in the repository root.
@@ -66,7 +72,7 @@ npm run preview -- --base=/last-metro-after-the-concert/
 
 Open the preview server's Local origin followed by /last-metro-after-the-concert/. Rebuild with npm run build to return to the ordinary local build.
 
-After a successful deployment, open the supplied URL in a fresh browser tab and complete all three services. Check a reload and a mobile viewport. Add the verified demo URL to the README after these checks pass.
+After future deployments, repeat the three-service check on the published URL and verify a reload and a mobile viewport. The initial public deployment has passed those checks.
 
 ## Reference outcomes
 
