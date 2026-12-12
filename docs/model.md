@@ -1,4 +1,4 @@
-﻿# Last Metro After the Concert - Simulation Model
+# Last Metro After the Concert - Simulation Model
 
 ## 1. Overview
 
@@ -8,7 +8,17 @@ The simulation is implemented in TypeScript. It is deterministic: the same seed 
 
 The engine is independent of the visual interface and returns passenger states, train information, and performance metrics.
 
-## 2. Simulation Time
+### Current application experiment
+
+The application runs each selected service until all concert passengers board. It shows that service's result after playback finishes and compares services only when all three have completed for the same seed. The fastest service is the one with the lowest final boarding time. Equal final boarding times are reported as a tie.
+
+The engine function described below returns the initial, fixed-horizon run. The application passes that run to `completeService` in `src/ui/clearance.ts`. This function preserves the initial journeys, completes any gate or walking transitions outside the initial horizon, and continues the timetable until everyone boards. It returns a new run and recalculates its final metrics.
+
+Continuation uses the final interval in the original baseline timetable for every policy. For production nights, that interval is 230 seconds. Additional trains retain the final scheduled train's 12 available places, 30-second dwell and two-second boarding slots. The extra-train policy also retains its initially added departure at second 455. Once the crowd is aboard, the final active train closes its doors and the interface plays its departure. The service clock stops at the final passenger's boarding time.
+
+The fixed 600-second horizon and missed-passenger metric in the engine sections below describe the initial engine output. The application completion result has zero missed passengers and a variable end time. The seed-0 engine fixture remains useful for validating the initial model, and the application can also continue that fixture until all three passengers board.
+
+## 2. Initial Engine Simulation Time
 
 All times are integer seconds measured from 23:40:00.
 
@@ -294,3 +304,11 @@ The timetable, passenger demand, gate service durations, walking time, train cap
 They should not be interpreted as verified real-world Cairo Metro operating data.
 
 The model focuses on passenger flow, gate queues, platform waiting, train boarding, and comparison of the three simulation policies.
+
+
+
+### Application integration verification
+
+The integration tests in `tests/engine/integration.test.ts` check the engine together with the application completion function. They cover seed 0, several production seeds and the maximum seed. They verify complete boarding, capacity and boarding-window constraints, identical passenger inputs across policies, repeatability, preservation of the raw engine output, and final live counts. They also independently verify gate ordering and the platform peak, and compare seed 42 against the original concert preview.
+
+Run `npm test` for both the engine and interface tests, then `npm run build` to type-check and build the integrated application.

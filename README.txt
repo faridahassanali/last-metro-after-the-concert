@@ -1,1 +1,0 @@
-Shared starting files for the accompanying English implementation guide. Copy src/contract.ts and fixtures/ into each independent checkout. The three JSON files are the tiny seed-0 acceptance case, not production inputs. No packages or installation needed to read them.

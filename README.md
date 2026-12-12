@@ -1,14 +1,15 @@
 # Last Metro After the Concert
 
-An animated simulation of a Cairo metro station after a concert. Replay the same crowd under three policies and measure how many passengers catch a train before the last doors close.
+The encore is over. A crowd of fans heads for a Cairo metro station, and the last train leaves in ten minutes. **What would help more people catch it: opening another ticket gate or running one more train?**
 
-## Start here
+Last Metro After the Concert is an animated simulation of a fictional station on concert night. It follows passengers from the queue at the gates to the platform, where each arriving train has room for only part of the crowd.
 
-Read the [implementation guide](docs/Last_Metro_Implementation_Guide.pdf). Both workstreams share the types in `src/contract.ts` and the three seed-0 reference runs in `fixtures/`.
+## Same crowd, three scenarios
 
-| Branch | Owner | First milestone |
-| --- | --- | --- |
-| feat/station-ui | Farida | Animate the baseline fixture using React and PixiJS. |
-| feat/metro-engine | Menna | Reproduce all three fixture runs using TypeScript. |
+The simulation replays the same night under three conditions: regular service, an extra ticket gate, and an extra train. The fans arrive at the same times in each scenario, so the effect of each decision is easy to trace.
 
-Branch from main and submit each workstream through a pull request.
+A shorter line at the entrance might mean more people catch the train. It might also mean they spend longer waiting on the platform. The project explores that difference by comparing where people wait and how many are on board when the final doors close.
+
+## License
+
+MIT License.

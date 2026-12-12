@@ -1,0 +1,1836 @@
+{
+  "version": 1,
+  "policy": "extra-gate",
+  "seed": 42,
+  "end": 600,
+  "gates": 3,
+  "trains": [
+    {
+      "id": 1,
+      "open": 150,
+      "close": 180,
+      "capacity": 12
+    },
+    {
+      "id": 2,
+      "open": 340,
+      "close": 370,
+      "capacity": 12
+    },
+    {
+      "id": 3,
+      "open": 570,
+      "close": 600,
+      "capacity": 12
+    }
+  ],
+  "passengers": [
+    {
+      "id": 1,
+      "arrival": 26,
+      "service": 3,
+      "start": 70,
+      "gate": 2,
+      "platform": 78,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 2,
+      "arrival": 139,
+      "service": 4,
+      "start": 164,
+      "gate": 2,
+      "platform": 173,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 3,
+      "arrival": 59,
+      "service": 3,
+      "start": 103,
+      "gate": 1,
+      "platform": 111,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 4,
+      "arrival": 84,
+      "service": 3,
+      "start": 131,
+      "gate": 3,
+      "platform": 139,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 5,
+      "arrival": 320,
+      "service": 8,
+      "start": 320,
+      "gate": 3,
+      "platform": 333,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 6,
+      "arrival": 305,
+      "service": 5,
+      "start": 305,
+      "gate": 1,
+      "platform": 315,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 7,
+      "arrival": 173,
+      "service": 8,
+      "start": 187,
+      "gate": 2,
+      "platform": 200,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 8,
+      "arrival": 149,
+      "service": 3,
+      "start": 178,
+      "gate": 1,
+      "platform": 186,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 9,
+      "arrival": 8,
+      "service": 8,
+      "start": 36,
+      "gate": 3,
+      "platform": 49,
+      "boarded": 360,
+      "train": 2
+    },
+    {
+      "id": 10,
+      "arrival": 359,
+      "service": 8,
+      "start": 359,
+      "gate": 2,
+      "platform": 372,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 11,
+      "arrival": 127,
+      "service": 4,
+      "start": 154,
+      "gate": 1,
+      "platform": 163,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 12,
+      "arrival": 127,
+      "service": 4,
+      "start": 155,
+      "gate": 3,
+      "platform": 164,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 13,
+      "arrival": 373,
+      "service": 7,
+      "start": 373,
+      "gate": 2,
+      "platform": 385,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 14,
+      "arrival": 10,
+      "service": 7,
+      "start": 44,
+      "gate": 2,
+      "platform": 56,
+      "boarded": 574,
+      "train": 3
+    },
+    {
+      "id": 15,
+      "arrival": 91,
+      "service": 3,
+      "start": 140,
+      "gate": 3,
+      "platform": 148,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 16,
+      "arrival": 0,
+      "service": 6,
+      "start": 0,
+      "gate": 1,
+      "platform": 11,
+      "boarded": 152,
+      "train": 1
+    },
+    {
+      "id": 17,
+      "arrival": 289,
+      "service": 8,
+      "start": 289,
+      "gate": 2,
+      "platform": 302,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 18,
+      "arrival": 194,
+      "service": 5,
+      "start": 214,
+      "gate": 1,
+      "platform": 224,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 19,
+      "arrival": 144,
+      "service": 7,
+      "start": 168,
+      "gate": 2,
+      "platform": 180,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 20,
+      "arrival": 212,
+      "service": 7,
+      "start": 227,
+      "gate": 1,
+      "platform": 239,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 21,
+      "arrival": 411,
+      "service": 5,
+      "start": 411,
+      "gate": 1,
+      "platform": 421,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 22,
+      "arrival": 4,
+      "service": 4,
+      "start": 18,
+      "gate": 1,
+      "platform": 27,
+      "boarded": 172,
+      "train": 1
+    },
+    {
+      "id": 23,
+      "arrival": 84,
+      "service": 3,
+      "start": 134,
+      "gate": 3,
+      "platform": 142,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 24,
+      "arrival": 248,
+      "service": 6,
+      "start": 250,
+      "gate": 1,
+      "platform": 261,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 25,
+      "arrival": 271,
+      "service": 5,
+      "start": 271,
+      "gate": 1,
+      "platform": 281,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 26,
+      "arrival": 19,
+      "service": 4,
+      "start": 51,
+      "gate": 1,
+      "platform": 60,
+      "boarded": 580,
+      "train": 3
+    },
+    {
+      "id": 27,
+      "arrival": 0,
+      "service": 4,
+      "start": 0,
+      "gate": 2,
+      "platform": 9,
+      "boarded": 150,
+      "train": 1
+    },
+    {
+      "id": 28,
+      "arrival": 46,
+      "service": 8,
+      "start": 94,
+      "gate": 2,
+      "platform": 107,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 29,
+      "arrival": 383,
+      "service": 4,
+      "start": 383,
+      "gate": 2,
+      "platform": 392,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 30,
+      "arrival": 318,
+      "service": 6,
+      "start": 318,
+      "gate": 2,
+      "platform": 329,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 31,
+      "arrival": 47,
+      "service": 4,
+      "start": 97,
+      "gate": 3,
+      "platform": 106,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 32,
+      "arrival": 7,
+      "service": 8,
+      "start": 36,
+      "gate": 2,
+      "platform": 49,
+      "boarded": 362,
+      "train": 2
+    },
+    {
+      "id": 33,
+      "arrival": 4,
+      "service": 8,
+      "start": 19,
+      "gate": 2,
+      "platform": 32,
+      "boarded": 342,
+      "train": 2
+    },
+    {
+      "id": 34,
+      "arrival": 272,
+      "service": 5,
+      "start": 272,
+      "gate": 2,
+      "platform": 282,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 35,
+      "arrival": 211,
+      "service": 4,
+      "start": 224,
+      "gate": 2,
+      "platform": 233,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 36,
+      "arrival": 5,
+      "service": 6,
+      "start": 27,
+      "gate": 1,
+      "platform": 38,
+      "boarded": 348,
+      "train": 2
+    },
+    {
+      "id": 37,
+      "arrival": 5,
+      "service": 4,
+      "start": 27,
+      "gate": 2,
+      "platform": 36,
+      "boarded": 346,
+      "train": 2
+    },
+    {
+      "id": 38,
+      "arrival": 153,
+      "service": 7,
+      "start": 180,
+      "gate": 2,
+      "platform": 192,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 39,
+      "arrival": 101,
+      "service": 4,
+      "start": 146,
+      "gate": 1,
+      "platform": 155,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 40,
+      "arrival": 21,
+      "service": 7,
+      "start": 51,
+      "gate": 2,
+      "platform": 63,
+      "boarded": 582,
+      "train": 3
+    },
+    {
+      "id": 41,
+      "arrival": 326,
+      "service": 7,
+      "start": 328,
+      "gate": 1,
+      "platform": 340,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 42,
+      "arrival": 204,
+      "service": 8,
+      "start": 219,
+      "gate": 1,
+      "platform": 232,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 43,
+      "arrival": 67,
+      "service": 3,
+      "start": 109,
+      "gate": 2,
+      "platform": 117,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 44,
+      "arrival": 6,
+      "service": 6,
+      "start": 33,
+      "gate": 1,
+      "platform": 44,
+      "boarded": 356,
+      "train": 2
+    },
+    {
+      "id": 45,
+      "arrival": 178,
+      "service": 8,
+      "start": 200,
+      "gate": 3,
+      "platform": 213,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 46,
+      "arrival": 76,
+      "service": 7,
+      "start": 118,
+      "gate": 2,
+      "platform": 130,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 47,
+      "arrival": 77,
+      "service": 3,
+      "start": 123,
+      "gate": 1,
+      "platform": 131,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 48,
+      "arrival": 2,
+      "service": 7,
+      "start": 11,
+      "gate": 1,
+      "platform": 23,
+      "boarded": 166,
+      "train": 1
+    },
+    {
+      "id": 49,
+      "arrival": 402,
+      "service": 7,
+      "start": 402,
+      "gate": 1,
+      "platform": 414,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 50,
+      "arrival": 11,
+      "service": 5,
+      "start": 44,
+      "gate": 3,
+      "platform": 54,
+      "boarded": 572,
+      "train": 3
+    },
+    {
+      "id": 51,
+      "arrival": 33,
+      "service": 5,
+      "start": 87,
+      "gate": 1,
+      "platform": 97,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 52,
+      "arrival": 297,
+      "service": 8,
+      "start": 297,
+      "gate": 1,
+      "platform": 310,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 53,
+      "arrival": 16,
+      "service": 4,
+      "start": 49,
+      "gate": 3,
+      "platform": 58,
+      "boarded": 578,
+      "train": 3
+    },
+    {
+      "id": 54,
+      "arrival": 117,
+      "service": 4,
+      "start": 150,
+      "gate": 1,
+      "platform": 159,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 55,
+      "arrival": 68,
+      "service": 3,
+      "start": 112,
+      "gate": 1,
+      "platform": 120,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 56,
+      "arrival": 176,
+      "service": 5,
+      "start": 195,
+      "gate": 3,
+      "platform": 205,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 57,
+      "arrival": 94,
+      "service": 4,
+      "start": 143,
+      "gate": 3,
+      "platform": 152,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 58,
+      "arrival": 147,
+      "service": 7,
+      "start": 174,
+      "gate": 3,
+      "platform": 186,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 59,
+      "arrival": 128,
+      "service": 6,
+      "start": 158,
+      "gate": 1,
+      "platform": 169,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 60,
+      "arrival": 22,
+      "service": 5,
+      "start": 58,
+      "gate": 2,
+      "platform": 68,
+      "boarded": 588,
+      "train": 3
+    },
+    {
+      "id": 61,
+      "arrival": 73,
+      "service": 8,
+      "start": 115,
+      "gate": 1,
+      "platform": 128,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 62,
+      "arrival": 23,
+      "service": 8,
+      "start": 60,
+      "gate": 3,
+      "platform": 73,
+      "boarded": 592,
+      "train": 3
+    },
+    {
+      "id": 63,
+      "arrival": 379,
+      "service": 6,
+      "start": 379,
+      "gate": 1,
+      "platform": 390,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 64,
+      "arrival": 359,
+      "service": 3,
+      "start": 359,
+      "gate": 3,
+      "platform": 367,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 65,
+      "arrival": 27,
+      "service": 6,
+      "start": 71,
+      "gate": 3,
+      "platform": 82,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 66,
+      "arrival": 105,
+      "service": 8,
+      "start": 147,
+      "gate": 3,
+      "platform": 160,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 67,
+      "arrival": 403,
+      "service": 7,
+      "start": 403,
+      "gate": 2,
+      "platform": 415,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 68,
+      "arrival": 279,
+      "service": 4,
+      "start": 279,
+      "gate": 1,
+      "platform": 288,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 69,
+      "arrival": 133,
+      "service": 7,
+      "start": 159,
+      "gate": 3,
+      "platform": 171,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 70,
+      "arrival": 1,
+      "service": 5,
+      "start": 6,
+      "gate": 1,
+      "platform": 16,
+      "boarded": 158,
+      "train": 1
+    },
+    {
+      "id": 71,
+      "arrival": 88,
+      "service": 7,
+      "start": 135,
+      "gate": 2,
+      "platform": 147,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 72,
+      "arrival": 397,
+      "service": 3,
+      "start": 397,
+      "gate": 1,
+      "platform": 405,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 73,
+      "arrival": 139,
+      "service": 4,
+      "start": 166,
+      "gate": 3,
+      "platform": 175,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 74,
+      "arrival": 174,
+      "service": 7,
+      "start": 188,
+      "gate": 3,
+      "platform": 200,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 75,
+      "arrival": 91,
+      "service": 4,
+      "start": 142,
+      "gate": 1,
+      "platform": 151,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 76,
+      "arrival": 218,
+      "service": 6,
+      "start": 230,
+      "gate": 3,
+      "platform": 241,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 77,
+      "arrival": 0,
+      "service": 8,
+      "start": 0,
+      "gate": 3,
+      "platform": 13,
+      "boarded": 156,
+      "train": 1
+    },
+    {
+      "id": 78,
+      "arrival": 224,
+      "service": 8,
+      "start": 234,
+      "gate": 1,
+      "platform": 247,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 79,
+      "arrival": 229,
+      "service": 6,
+      "start": 240,
+      "gate": 3,
+      "platform": 251,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 80,
+      "arrival": 417,
+      "service": 8,
+      "start": 417,
+      "gate": 1,
+      "platform": 430,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 81,
+      "arrival": 161,
+      "service": 7,
+      "start": 181,
+      "gate": 3,
+      "platform": 193,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 82,
+      "arrival": 1,
+      "service": 6,
+      "start": 7,
+      "gate": 2,
+      "platform": 18,
+      "boarded": 160,
+      "train": 1
+    },
+    {
+      "id": 83,
+      "arrival": 159,
+      "service": 4,
+      "start": 181,
+      "gate": 1,
+      "platform": 190,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 84,
+      "arrival": 234,
+      "service": 3,
+      "start": 242,
+      "gate": 1,
+      "platform": 250,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 85,
+      "arrival": 371,
+      "service": 5,
+      "start": 371,
+      "gate": 1,
+      "platform": 381,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 86,
+      "arrival": 52,
+      "service": 6,
+      "start": 101,
+      "gate": 3,
+      "platform": 112,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 87,
+      "arrival": 136,
+      "service": 3,
+      "start": 161,
+      "gate": 2,
+      "platform": 169,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 88,
+      "arrival": 69,
+      "service": 6,
+      "start": 112,
+      "gate": 2,
+      "platform": 123,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 89,
+      "arrival": 2,
+      "service": 3,
+      "start": 13,
+      "gate": 2,
+      "platform": 21,
+      "boarded": 164,
+      "train": 1
+    },
+    {
+      "id": 90,
+      "arrival": 4,
+      "service": 4,
+      "start": 21,
+      "gate": 3,
+      "platform": 30,
+      "boarded": 340,
+      "train": 2
+    },
+    {
+      "id": 91,
+      "arrival": 33,
+      "service": 6,
+      "start": 88,
+      "gate": 2,
+      "platform": 99,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 92,
+      "arrival": 77,
+      "service": 8,
+      "start": 123,
+      "gate": 3,
+      "platform": 136,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 93,
+      "arrival": 187,
+      "service": 6,
+      "start": 208,
+      "gate": 3,
+      "platform": 219,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 94,
+      "arrival": 54,
+      "service": 7,
+      "start": 102,
+      "gate": 2,
+      "platform": 114,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 95,
+      "arrival": 32,
+      "service": 8,
+      "start": 85,
+      "gate": 3,
+      "platform": 98,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 96,
+      "arrival": 326,
+      "service": 6,
+      "start": 328,
+      "gate": 3,
+      "platform": 339,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 97,
+      "arrival": 180,
+      "service": 7,
+      "start": 202,
+      "gate": 2,
+      "platform": 214,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 98,
+      "arrival": 145,
+      "service": 4,
+      "start": 170,
+      "gate": 3,
+      "platform": 179,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 99,
+      "arrival": 9,
+      "service": 4,
+      "start": 42,
+      "gate": 1,
+      "platform": 51,
+      "boarded": 570,
+      "train": 3
+    },
+    {
+      "id": 100,
+      "arrival": 4,
+      "service": 5,
+      "start": 22,
+      "gate": 1,
+      "platform": 32,
+      "boarded": 344,
+      "train": 2
+    },
+    {
+      "id": 101,
+      "arrival": 81,
+      "service": 7,
+      "start": 128,
+      "gate": 2,
+      "platform": 140,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 102,
+      "arrival": 174,
+      "service": 7,
+      "start": 191,
+      "gate": 1,
+      "platform": 203,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 103,
+      "arrival": 35,
+      "service": 7,
+      "start": 92,
+      "gate": 1,
+      "platform": 104,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 104,
+      "arrival": 76,
+      "service": 5,
+      "start": 118,
+      "gate": 3,
+      "platform": 128,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 105,
+      "arrival": 224,
+      "service": 6,
+      "start": 236,
+      "gate": 2,
+      "platform": 247,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 106,
+      "arrival": 238,
+      "service": 7,
+      "start": 242,
+      "gate": 2,
+      "platform": 254,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 107,
+      "arrival": 31,
+      "service": 7,
+      "start": 81,
+      "gate": 2,
+      "platform": 93,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 108,
+      "arrival": 387,
+      "service": 7,
+      "start": 387,
+      "gate": 1,
+      "platform": 399,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 109,
+      "arrival": 325,
+      "service": 3,
+      "start": 325,
+      "gate": 1,
+      "platform": 333,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 110,
+      "arrival": 145,
+      "service": 6,
+      "start": 172,
+      "gate": 1,
+      "platform": 183,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 111,
+      "arrival": 204,
+      "service": 3,
+      "start": 221,
+      "gate": 2,
+      "platform": 229,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 112,
+      "arrival": 80,
+      "service": 3,
+      "start": 126,
+      "gate": 1,
+      "platform": 134,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 113,
+      "arrival": 287,
+      "service": 4,
+      "start": 287,
+      "gate": 1,
+      "platform": 296,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 114,
+      "arrival": 62,
+      "service": 8,
+      "start": 107,
+      "gate": 3,
+      "platform": 120,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 115,
+      "arrival": 188,
+      "service": 6,
+      "start": 209,
+      "gate": 2,
+      "platform": 220,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 116,
+      "arrival": 5,
+      "service": 5,
+      "start": 31,
+      "gate": 2,
+      "platform": 41,
+      "boarded": 352,
+      "train": 2
+    },
+    {
+      "id": 117,
+      "arrival": 137,
+      "service": 8,
+      "start": 164,
+      "gate": 1,
+      "platform": 177,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 118,
+      "arrival": 8,
+      "service": 3,
+      "start": 39,
+      "gate": 1,
+      "platform": 47,
+      "boarded": 358,
+      "train": 2
+    },
+    {
+      "id": 119,
+      "arrival": 279,
+      "service": 8,
+      "start": 279,
+      "gate": 2,
+      "platform": 292,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 120,
+      "arrival": 247,
+      "service": 3,
+      "start": 249,
+      "gate": 3,
+      "platform": 257,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 121,
+      "arrival": 21,
+      "service": 7,
+      "start": 53,
+      "gate": 3,
+      "platform": 65,
+      "boarded": 586,
+      "train": 3
+    },
+    {
+      "id": 122,
+      "arrival": 317,
+      "service": 8,
+      "start": 317,
+      "gate": 1,
+      "platform": 330,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 123,
+      "arrival": 308,
+      "service": 3,
+      "start": 308,
+      "gate": 2,
+      "platform": 316,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 124,
+      "arrival": 194,
+      "service": 8,
+      "start": 214,
+      "gate": 3,
+      "platform": 227,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 125,
+      "arrival": 162,
+      "service": 6,
+      "start": 185,
+      "gate": 1,
+      "platform": 196,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 126,
+      "arrival": 333,
+      "service": 7,
+      "start": 333,
+      "gate": 2,
+      "platform": 345,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 127,
+      "arrival": 240,
+      "service": 5,
+      "start": 245,
+      "gate": 1,
+      "platform": 255,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 128,
+      "arrival": 257,
+      "service": 4,
+      "start": 257,
+      "gate": 1,
+      "platform": 266,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 129,
+      "arrival": 104,
+      "service": 6,
+      "start": 147,
+      "gate": 2,
+      "platform": 158,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 130,
+      "arrival": 24,
+      "service": 3,
+      "start": 68,
+      "gate": 3,
+      "platform": 76,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 131,
+      "arrival": 75,
+      "service": 3,
+      "start": 115,
+      "gate": 3,
+      "platform": 123,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 132,
+      "arrival": 264,
+      "service": 7,
+      "start": 264,
+      "gate": 1,
+      "platform": 276,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 133,
+      "arrival": 21,
+      "service": 4,
+      "start": 55,
+      "gate": 1,
+      "platform": 64,
+      "boarded": 584,
+      "train": 3
+    },
+    {
+      "id": 134,
+      "arrival": 3,
+      "service": 7,
+      "start": 14,
+      "gate": 3,
+      "platform": 26,
+      "boarded": 170,
+      "train": 1
+    },
+    {
+      "id": 135,
+      "arrival": 403,
+      "service": 5,
+      "start": 403,
+      "gate": 3,
+      "platform": 413,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 136,
+      "arrival": 79,
+      "service": 3,
+      "start": 125,
+      "gate": 2,
+      "platform": 133,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 137,
+      "arrival": 4,
+      "service": 8,
+      "start": 25,
+      "gate": 3,
+      "platform": 38,
+      "boarded": 350,
+      "train": 2
+    },
+    {
+      "id": 138,
+      "arrival": 27,
+      "service": 5,
+      "start": 72,
+      "gate": 1,
+      "platform": 82,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 139,
+      "arrival": 147,
+      "service": 5,
+      "start": 175,
+      "gate": 2,
+      "platform": 185,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 140,
+      "arrival": 218,
+      "service": 4,
+      "start": 232,
+      "gate": 2,
+      "platform": 241,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 141,
+      "arrival": 22,
+      "service": 8,
+      "start": 59,
+      "gate": 1,
+      "platform": 72,
+      "boarded": 590,
+      "train": 3
+    },
+    {
+      "id": 142,
+      "arrival": 244,
+      "service": 3,
+      "start": 246,
+      "gate": 3,
+      "platform": 254,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 143,
+      "arrival": 312,
+      "service": 4,
+      "start": 312,
+      "gate": 1,
+      "platform": 321,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 144,
+      "arrival": 39,
+      "service": 4,
+      "start": 93,
+      "gate": 3,
+      "platform": 102,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 145,
+      "arrival": 356,
+      "service": 7,
+      "start": 356,
+      "gate": 1,
+      "platform": 368,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 146,
+      "arrival": 89,
+      "service": 3,
+      "start": 137,
+      "gate": 3,
+      "platform": 145,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 147,
+      "arrival": 258,
+      "service": 5,
+      "start": 258,
+      "gate": 2,
+      "platform": 268,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 148,
+      "arrival": 335,
+      "service": 3,
+      "start": 335,
+      "gate": 1,
+      "platform": 343,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 149,
+      "arrival": 201,
+      "service": 3,
+      "start": 215,
+      "gate": 2,
+      "platform": 223,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 150,
+      "arrival": 227,
+      "service": 4,
+      "start": 236,
+      "gate": 3,
+      "platform": 245,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 151,
+      "arrival": 28,
+      "service": 8,
+      "start": 73,
+      "gate": 2,
+      "platform": 86,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 152,
+      "arrival": 203,
+      "service": 3,
+      "start": 218,
+      "gate": 2,
+      "platform": 226,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 153,
+      "arrival": 283,
+      "service": 4,
+      "start": 283,
+      "gate": 1,
+      "platform": 292,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 154,
+      "arrival": 23,
+      "service": 7,
+      "start": 63,
+      "gate": 2,
+      "platform": 75,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 155,
+      "arrival": 13,
+      "service": 5,
+      "start": 46,
+      "gate": 1,
+      "platform": 56,
+      "boarded": 576,
+      "train": 3
+    },
+    {
+      "id": 156,
+      "arrival": 404,
+      "service": 7,
+      "start": 408,
+      "gate": 3,
+      "platform": 420,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 157,
+      "arrival": 82,
+      "service": 6,
+      "start": 129,
+      "gate": 1,
+      "platform": 140,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 158,
+      "arrival": 214,
+      "service": 4,
+      "start": 228,
+      "gate": 2,
+      "platform": 237,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 159,
+      "arrival": 1,
+      "service": 6,
+      "start": 8,
+      "gate": 3,
+      "platform": 19,
+      "boarded": 162,
+      "train": 1
+    },
+    {
+      "id": 160,
+      "arrival": 183,
+      "service": 8,
+      "start": 206,
+      "gate": 1,
+      "platform": 219,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 161,
+      "arrival": 23,
+      "service": 5,
+      "start": 67,
+      "gate": 1,
+      "platform": 77,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 162,
+      "arrival": 323,
+      "service": 6,
+      "start": 324,
+      "gate": 2,
+      "platform": 335,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 163,
+      "arrival": 30,
+      "service": 8,
+      "start": 77,
+      "gate": 3,
+      "platform": 90,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 164,
+      "arrival": 379,
+      "service": 6,
+      "start": 379,
+      "gate": 3,
+      "platform": 390,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 165,
+      "arrival": 176,
+      "service": 8,
+      "start": 198,
+      "gate": 1,
+      "platform": 211,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 166,
+      "arrival": 50,
+      "service": 4,
+      "start": 99,
+      "gate": 1,
+      "platform": 108,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 167,
+      "arrival": 248,
+      "service": 6,
+      "start": 252,
+      "gate": 3,
+      "platform": 263,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 168,
+      "arrival": 3,
+      "service": 3,
+      "start": 16,
+      "gate": 2,
+      "platform": 24,
+      "boarded": 168,
+      "train": 1
+    },
+    {
+      "id": 169,
+      "arrival": 210,
+      "service": 8,
+      "start": 222,
+      "gate": 3,
+      "platform": 235,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 170,
+      "arrival": 174,
+      "service": 7,
+      "start": 195,
+      "gate": 2,
+      "platform": 207,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 171,
+      "arrival": 85,
+      "service": 7,
+      "start": 135,
+      "gate": 1,
+      "platform": 147,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 172,
+      "arrival": 6,
+      "service": 3,
+      "start": 33,
+      "gate": 3,
+      "platform": 41,
+      "boarded": 354,
+      "train": 2
+    },
+    {
+      "id": 173,
+      "arrival": 59,
+      "service": 6,
+      "start": 106,
+      "gate": 1,
+      "platform": 117,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 174,
+      "arrival": 31,
+      "service": 4,
+      "start": 83,
+      "gate": 1,
+      "platform": 92,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 175,
+      "arrival": 0,
+      "service": 3,
+      "start": 4,
+      "gate": 2,
+      "platform": 12,
+      "boarded": 154,
+      "train": 1
+    },
+    {
+      "id": 176,
+      "arrival": 244,
+      "service": 5,
+      "start": 249,
+      "gate": 2,
+      "platform": 259,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 177,
+      "arrival": 93,
+      "service": 5,
+      "start": 142,
+      "gate": 2,
+      "platform": 152,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 178,
+      "arrival": 289,
+      "service": 5,
+      "start": 289,
+      "gate": 3,
+      "platform": 299,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 179,
+      "arrival": 124,
+      "service": 8,
+      "start": 153,
+      "gate": 2,
+      "platform": 166,
+      "boarded": null,
+      "train": null
+    },
+    {
+      "id": 180,
+      "arrival": 28,
+      "service": 6,
+      "start": 77,
+      "gate": 1,
+      "platform": 88,
+      "boarded": null,
+      "train": null
+    }
+  ],
+  "metrics": {
+    "boarded": 36,
+    "missed": 144,
+    "meanGateWait": 22.644444444444446,
+    "meanPlatformWait": 324.44444444444446,
+    "peakPlatform": 156
+  }
+}
