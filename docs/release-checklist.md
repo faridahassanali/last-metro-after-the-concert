@@ -19,20 +19,32 @@ Reviewed on 12 December 2026 against the integrated main source (6b15f1d89ec5258
 | External asset independence | Passed local preview reload with external HTTPS requests blocked; no external asset requests observed |
 | Revised guide rendering | Six pages rendered and visually inspected |
 
-The browser checks used a local preview of the production build. They do not verify the eventual public deployment or a physical projector.
+The checks in this table used a local preview of the production build. Public verification is recorded below.
 
 ## Presentation images
 
 - docs/screenshots/station-crowd.png shows the seed-42 crowd at 23:42:40.
 - docs/screenshots/service-comparison.png shows all three services completed for seed 42.
 
-## Pending publication and rehearsal
+## Publication and live verification
 
-- [ ] Enable GitHub Actions as the Pages source in repository Settings.
-- [ ] Merge the release-preparation PR and confirm the Deploy metro demo workflow succeeds.
-- [ ] Open the actual published URL in a fresh browser tab and complete the three-service comparison.
-- [ ] Check a live reload and mobile viewport.
-- [ ] Add the verified demo URL to the README.
-- [ ] Rehearse on the presentation laptop and physical projector.
+Verified on 12 December 2026 at https://faridahassanali.github.io/last-metro-after-the-concert/ using the published application in Chrome.
+
+- [x] GitHub Actions is enabled as the Pages source and deployment succeeded.
+- [x] Original service completed naturally at 60x with 180 boarded in 55m 52s.
+- [x] Extra gate completed naturally at 60x with 180 boarded in 55m 52s.
+- [x] Extra train completed naturally at 60x with 180 boarded in 52m 02s.
+- [x] Each completed service displayed its own outcome.
+- [x] Comparison appeared after all three services completed for seed 42 and identified Extra train as fastest.
+- [x] The published layout was inspected in the desktop browser and at a 375-pixel emulated width.
+- [x] Reloading the published page returned it to seed 42, Ready, with zero completed services.
+- [x] The verified demo URL is included in the proposed README update.
+
+## Final rehearsal
+
+- [ ] Rehearse the explanation and controls in the actual demonstration setting.
+- [ ] Check the physical projector if one will be used.
+
+Use docs/live-demo-script.md to explain the project while operating the website directly.
 
 See docs/run-guide.md for the exact commands and demonstration sequence. The local build can be served during the presentation if external internet is unavailable. Statistical analysis and the shared submission report proceed in parallel with publication.
